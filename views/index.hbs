@@ -79,25 +79,23 @@
                         </div>
                         <div class="form-group">
                             <label for="specialist">Предпочтительный специалист</label>
-                            <select id="specialist" name="specialist" class="form-control form-select">
-                                <option value="">Любой доступный специалист</option>
-                                <option value="maletskaya">Малецкая Мария</option>
-                                <option value="tinyakova">Тинякова Мирослава</option>
-                                <option value="andreev">Андреев Николай</option>
-                                <option value="zubok">Зубок Дмитрий</option>
-                            </select>
+                          <select id="specialist" name="specialist" class="form-control form-select">
+                            <option value="">Любой доступный специалист</option>
+                            {{#each specialists}}
+                              <option value="{{name}}">{{name}} — {{role}}</option>
+                            {{/each}}
+                          </select>
                         </div>
                     </div>
 
                     <div class="form-group">
                         <label for="serviceType">Тип консультации</label>
-                        <select id="serviceType" name="serviceType" class="form-control form-select">
-                            <option value="individual">Индивидуальная консультация</option>
-                            <option value="family">Семейная терапия</option>
-                            <option value="group">Групповая сессия</option>
-                            <option value="online">Онлайн консультация</option>
-                            <option value="emergency">Экстренная помощь</option>
-                        </select>
+                      <select id="serviceType" name="serviceType" class="form-control form-select">
+                        <option value="">Выберите услугу</option>
+                        {{#each services}}
+                          <option value="{{title}}">{{icon}} {{title}}</option>
+                        {{/each}}
+                      </select>
                     </div>
 
                     <div class="form-group">

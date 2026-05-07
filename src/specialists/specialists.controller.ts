@@ -72,17 +72,19 @@ export class SpecialistsController {
 
   @Get()
   @PublicAccess()
-  @Header('Cache-Control', 'public, max-age=60, must-revalidate')
   @ApiOperation({ summary: 'Get specialists list' })
   @ApiQuery({ name: 'page', required: false, type: Number })
   @ApiQuery({ name: 'limit', required: false, type: Number })
   @ApiOkResponse({ type: SpecialistsPageResponseDto })
   @ApiBadRequestResponse({ description: 'Validation error' })
-  findAll(
+  async findAll(
     @Query() query: PaginationQueryDto,
     @Res({ passthrough: true }) response: Response,
   ) {
-    const pageData = this.specialistsService.findPage(query.page, query.limit);
+    const pageData = await this.specialistsService.findPage(
+      query.page,
+      query.limit,
+    );
     this.setPaginationLinks(response, query.page, query.limit, pageData.total);
     return {
       data: pageData.data,

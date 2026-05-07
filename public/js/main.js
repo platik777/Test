@@ -1,6 +1,8 @@
 import { initFeedbackSystem } from './modules/feedback.js';
 import { highlightActiveMenuItem } from './modules/navigation.js';
 import { initPerformanceTracking } from './modules/performance.js';
+import { initProfile } from './modules/profile.js';
+import { initAdmin } from './modules/admin.js';
 import UserAPI from './modules/api-handler.js';
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -20,6 +22,16 @@ document.addEventListener('DOMContentLoaded', () => {
     if (feedbackForm) {
         console.log('💬 Инициализируем систему отзывов...');
         initFeedbackSystem();
+    }
+
+    if (document.getElementById('profile-root')) {
+      console.log('Инициализируем личный кабинет...');
+      initProfile();
+    }
+
+    if (document.getElementById('admin-root')) {
+      console.log('Инициализируем панель администратора...');
+      initAdmin();
     }
 
     window.UserAPI = UserAPI;

@@ -15,9 +15,7 @@ import { middleware as supertokensMiddleware } from 'supertokens-node/framework/
 const hbs = require('hbs');
 
 async function bootstrap() {
-  const app = await NestFactory.create<NestExpressApplication>(AppModule, {
-    logger: ['log', 'error', 'warn', 'debug', 'verbose'],
-  });
+  const app = await NestFactory.create<NestExpressApplication>(AppModule);
 
   const projectRoot = join(__dirname, '..', '..');
 

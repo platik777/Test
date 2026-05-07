@@ -1,59 +1,75 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
+import { PrismaService } from '../prisma/prisma.service';
 import { CreateSpecialistDto } from './dto/create-specialist.dto';
 import { UpdateSpecialistDto } from './dto/update-specialist.dto';
 
 @Injectable()
 export class SpecialistsService {
-  private specialists: Array<CreateSpecialistDto & { id: string }> = [];
+  constructor(private readonly prisma: PrismaService) {}
 
   create(createSpecialistDto: CreateSpecialistDto) {
-    const specialist = {
-      id: `${Date.now()}-${Math.random()}`,
-      ...createSpecialistDto,
-    };
-    this.specialists.push(specialist);
-    return specialist;
+    return this.prisma.specialist.create({
+      data: {
+        name: createSpecialistDto.name,
+        role: createSpecialistDto.role,
+        photo: createSpecialistDto.photo,
+        experience: createSpecialistDto.experience,
+        specialization: createSpecialistDto.specialization,
+      },
+    });
   }
 
-  async findAll() {
-    return this.specialists;
+  findAll() {
+    return this.prisma.specialist.findMany({
+      orderBy: { createdAt: 'asc' },
+    });
   }
 
-  findPage(page: number, limit: number) {
-    const start = (page - 1) * limit;
-    const end = start + limit;
-    return {
-      total: this.specialists.length,
-      data: this.specialists.slice(start, end),
-    };
+  async findPage(page: number, limit: number) {
+    const skip = (page - 1) * limit;
+    const [total, data] = await Promise.all([
+      this.prisma.specialist.count(),
+      this.prisma.specialist.findMany({
+        orderBy: { createdAt: 'asc' },
+        skip,
+        take: limit,
+      }),
+    ]);
+    return { total, data };
   }
 
-  findOne(id: string) {
-    const specialist = this.specialists.find((s) => s.id === id);
+  async findOne(id: string) {
+    const specialist = await this.prisma.specialist.findUnique({
+      where: { id },
+    });
     if (!specialist) {
       throw new NotFoundException('Specialist not found');
     }
     return specialist;
   }
 
-  update(id: string, updateSpecialistDto: UpdateSpecialistDto) {
-    const index = this.specialists.findIndex((s) => s.id === id);
-    if (index === -1) {
+  async update(id: string, updateSpecialistDto: UpdateSpecialistDto) {
+    try {
+      return await this.prisma.specialist.update({
+        where: { id },
+        data: {
+          name: updateSpecialistDto.name,
+          role: updateSpecialistDto.role,
+          photo: updateSpecialistDto.photo,
+          experience: updateSpecialistDto.experience,
+          specialization: updateSpecialistDto.specialization,
+        },
+      });
+    } catch {
       throw new NotFoundException('Specialist not found');
     }
-    this.specialists[index] = {
-      ...this.specialists[index],
-      ...updateSpecialistDto,
-    };
-    return this.specialists[index];
   }
 
-  remove(id: string) {
-    const index = this.specialists.findIndex((s) => s.id === id);
-    if (index === -1) {
+  async remove(id: string) {
+    try {
+      return await this.prisma.specialist.delete({ where: { id } });
+    } catch {
       throw new NotFoundException('Specialist not found');
     }
-    const [removed] = this.specialists.splice(index, 1);
-    return removed;
   }
 }

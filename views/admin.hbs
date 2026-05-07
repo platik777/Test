@@ -1,0 +1,183 @@
+{{> head title="Панель администратора - Точка опоры" keywords="администратор, управление, пользователи" description="Административная панель платформы Точка опоры"}}
+<body>
+{{> header}}
+{{> nav menuItems=menuItems}}
+{{> session_info isAuthenticated=isAuthenticated user=user isAdmin=isAdmin}}
+
+<div id="admin-root" class="main-grid">
+  <main class="main-content">
+
+    <h2>Панель администратора</h2>
+
+    <div class="admin-tabs">
+      <button class="admin-tab active" data-tab="users">Пользователи</button>
+      <button class="admin-tab" data-tab="appointments">Записи</button>
+      <button class="admin-tab" data-tab="specialists">Специалисты</button>
+      <button class="admin-tab" data-tab="services">Услуги</button>
+    </div>
+
+    <section id="tab-users" class="admin-section">
+      <h3>Пользователи</h3>
+      <div id="users-error" class="error-banner" style="display:none;"></div>
+      <div id="users-list"><p>Загружаем...</p></div>
+    </section>
+
+    <section id="tab-appointments" class="admin-section" style="display:none;">
+      <h3>Записи на приём</h3>
+      <div id="appointments-error" class="error-banner" style="display:none;"></div>
+      <div id="admin-appointments-list"><p>Загружаем...</p></div>
+    </section>
+
+    <section id="tab-specialists" class="admin-section" style="display:none;">
+      <h3>Специалисты</h3>
+      <div id="specialists-error" class="error-banner" style="display:none;"></div>
+
+      <div class="consultation-form" style="margin-bottom:1.5rem;">
+        <h4>Добавить специалиста</h4>
+        <form id="specialist-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="sp-name">Имя *</label>
+              <input type="text" id="sp-name" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label for="sp-role">Роль/должность *</label>
+              <input type="text" id="sp-role" class="form-control" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="sp-specialization">Специализация *</label>
+              <input type="text" id="sp-specialization" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label for="sp-experience">Опыт *</label>
+              <input type="text" id="sp-experience" class="form-control" placeholder="например: 5 лет" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="sp-photo">Фото (URL)</label>
+            <input type="url" id="sp-photo" class="form-control" placeholder="https://...">
+          </div>
+          <button type="submit" class="submit-btn">Добавить специалиста</button>
+        </form>
+      </div>
+
+      <div id="specialists-list"><p>Загружаем...</p></div>
+    </section>
+
+    <section id="tab-services" class="admin-section" style="display:none;">
+      <h3>Услуги</h3>
+      <div id="services-error" class="error-banner" style="display:none;"></div>
+
+      <div class="consultation-form" style="margin-bottom:1.5rem;">
+        <h4>Добавить услугу</h4>
+        <form id="service-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="svc-title">Название *</label>
+              <input type="text" id="svc-title" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label for="svc-icon">Иконка (эмодзи)</label>
+              <input type="text" id="svc-icon" class="form-control" placeholder="💬">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="svc-price">Цена (₽) *</label>
+              <input type="number" id="svc-price" class="form-control" min="0" required>
+            </div>
+            <div class="form-group">
+              <label for="svc-duration">Длительность (мин) *</label>
+              <input type="number" id="svc-duration" class="form-control" min="1" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="svc-description">Описание</label>
+            <textarea id="svc-description" class="form-control" rows="2"></textarea>
+          </div>
+          <button type="submit" class="submit-btn">Добавить услугу</button>
+        </form>
+      </div>
+
+      <div id="services-list"><p>Загружаем...</p></div>
+    </section>
+
+  </main>
+
+  <aside class="sidebar">
+    <h3>Администратор</h3>
+    <div class="sidebar-section">
+      <h4>Вы вошли как</h4>
+      <p><strong>{{user.name}}</strong></p>
+      <p>Роль: ADMIN</p>
+    </div>
+    <div class="sidebar-section">
+      <h4>Быстрые ссылки</h4>
+      <ul>
+        <li><a href="/profile">Мой профиль</a></li>
+        <li><a href="/api/docs" target="_blank">Swagger API</a></li>
+        <li><a href="/graphql" target="_blank">GraphQL</a></li>
+      </ul>
+    </div>
+  </aside>
+</div>
+
+<div id="toast-container" class="toast-container"></div>
+
+<template id="user-row-template">
+  <tr class="table-row">
+    <td class="table-cell user-name"></td>
+    <td class="table-cell user-email"></td>
+    <td class="table-cell user-role"></td>
+    <td class="table-cell user-actions">
+      <button class="delete-btn" data-id="">Удалить</button>
+    </td>
+  </tr>
+</template>
+
+<template id="appointment-row-template">
+  <tr class="table-row">
+    <td class="table-cell ap-client"></td>
+    <td class="table-cell ap-specialist"></td>
+    <td class="table-cell ap-service"></td>
+    <td class="table-cell ap-status"></td>
+    <td class="table-cell ap-actions">
+      <button class="delete-btn" data-id="">Удалить</button>
+    </td>
+  </tr>
+</template>
+
+<template id="specialist-row-template">
+  <tr class="table-row">
+    <td class="table-cell sp-name"></td>
+    <td class="table-cell sp-role"></td>
+    <td class="table-cell sp-specialization"></td>
+    <td class="table-cell sp-actions">
+      <button class="delete-btn" data-id="">Удалить</button>
+    </td>
+  </tr>
+</template>
+
+<template id="service-row-template">
+  <tr class="table-row">
+    <td class="table-cell svc-title"></td>
+    <td class="table-cell svc-price"></td>
+    <td class="table-cell svc-duration"></td>
+    <td class="table-cell svc-actions">
+      <button class="delete-btn" data-id="">Удалить</button>
+    </td>
+  </tr>
+</template>
+
+<style>
+  .admin-tabs { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+  .admin-tab { padding: 0.5rem 1.25rem; border: 2px solid var(--primary-color, #6c5ce7); background: transparent; color: var(--primary-color, #6c5ce7); border-radius: 6px; cursor: pointer; font-size: 0.95rem; transition: all 0.2s; }
+  .admin-tab.active, .admin-tab:hover { background: var(--primary-color, #6c5ce7); color: #fff; }
+  .error-banner { background: #fdecea; border: 1px solid #e74c3c; color: #c0392b; padding: 0.75rem 1rem; border-radius: 6px; margin-bottom: 1rem; }
+</style>
+
+{{> footer}}
+</body>
+</html>

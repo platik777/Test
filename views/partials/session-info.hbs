@@ -1,11 +1,15 @@
 {{#if isAuthenticated}}
-<div class="session-info session-authenticated">
+  <div class="session-info session-authenticated">
     <span class="session-text">Вы вошли как <strong>{{user.name}}</strong></span>
+    <a href="/profile" class="session-link">Мой кабинет</a>
+    {{#if isAdmin}}
+      <a href="/admin" class="session-link">Админ панель</a>
+    {{/if}}
     <a href="/logout" class="session-link">Выйти</a>
-</div>
+  </div>
 {{else}}
-<div class="session-info session-guest">
+  <div class="session-info session-guest">
     <a href="/login" class="session-btn">Войти</a>
     <a href="/register" class="session-btn session-btn-primary">Регистрация</a>
-</div>
+  </div>
 {{/if}}

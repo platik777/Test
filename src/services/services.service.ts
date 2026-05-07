@@ -1,56 +1,75 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
+import { PrismaService } from '../prisma/prisma.service';
 import { CreateServiceDto } from './dto/create-service.dto';
 import { UpdateServiceDto } from './dto/update-service.dto';
 
 @Injectable()
 export class ServicesService {
-  private services: Array<CreateServiceDto & { id: string }> = [];
+  constructor(private readonly prisma: PrismaService) {}
 
   create(createServiceDto: CreateServiceDto) {
-    const service = {
-      id: `${Date.now()}-${Math.random()}`,
-      ...createServiceDto,
-    };
-    this.services.push(service);
-    return service;
+    return this.prisma.service.create({
+      data: {
+        title: createServiceDto.title,
+        description: createServiceDto.description,
+        icon: createServiceDto.icon,
+        durationMin: createServiceDto.durationMin,
+        price: createServiceDto.price,
+      },
+    });
   }
 
   findAll() {
-    return this.services;
+    return this.prisma.service.findMany({
+      orderBy: { createdAt: 'asc' },
+    });
   }
 
-  findPage(page: number, limit: number) {
-    const start = (page - 1) * limit;
-    const end = start + limit;
-    return {
-      total: this.services.length,
-      data: this.services.slice(start, end),
-    };
+  async findPage(page: number, limit: number) {
+    const skip = (page - 1) * limit;
+    const [total, data] = await Promise.all([
+      this.prisma.service.count(),
+      this.prisma.service.findMany({
+        orderBy: { createdAt: 'asc' },
+        skip,
+        take: limit,
+      }),
+    ]);
+    return { total, data };
   }
 
-  findOne(id: string) {
-    const service = this.services.find((s) => s.id === id);
+  async findOne(id: string) {
+    const service = await this.prisma.service.findUnique({
+      where: { id },
+    });
     if (!service) {
       throw new NotFoundException('Service not found');
     }
     return service;
   }
 
-  update(id: string, updateServiceDto: UpdateServiceDto) {
-    const index = this.services.findIndex((s) => s.id === id);
-    if (index === -1) {
+  async update(id: string, updateServiceDto: UpdateServiceDto) {
+    try {
+      return await this.prisma.service.update({
+        where: { id },
+        data: {
+          title: updateServiceDto.title,
+          description: updateServiceDto.description,
+          icon: updateServiceDto.icon,
+          durationMin: updateServiceDto.durationMin,
+          price: updateServiceDto.price,
+        },
+      });
+    } catch {
       throw new NotFoundException('Service not found');
     }
-    this.services[index] = { ...this.services[index], ...updateServiceDto };
-    return this.services[index];
   }
 
-  remove(id: string) {
-    const index = this.services.findIndex((s) => s.id === id);
-    if (index === -1) {
+  async remove(id: string) {
+    try {
+      return await this.prisma.service.delete({ where: { id } });
+    } catch {
       throw new NotFoundException('Service not found');
     }
-    const [removed] = this.services.splice(index, 1);
-    return removed;
   }
 }

@@ -21,7 +21,7 @@ export class ServicesResolver {
       pagination.page,
       pagination.limit,
     );
-    const { total, data } = this.servicesService.findPage(page, limit);
+    const { total, data } = await this.servicesService.findPage(page, limit);
     return { items: data, page, limit, total };
   }
 

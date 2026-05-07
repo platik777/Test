@@ -72,11 +72,14 @@ export class ServicesController {
   @ApiQuery({ name: 'limit', required: false, type: Number })
   @ApiOkResponse({ type: ServicesPageResponseDto })
   @ApiBadRequestResponse({ description: 'Validation error' })
-  findAll(
+  async findAll(
     @Query() query: PaginationQueryDto,
     @Res({ passthrough: true }) response: Response,
   ) {
-    const pageData = this.servicesService.findPage(query.page, query.limit);
+    const pageData = await this.servicesService.findPage(
+      query.page,
+      query.limit,
+    );
     this.setPaginationLinks(response, query.page, query.limit, pageData.total);
     return {
       data: pageData.data,

@@ -102,7 +102,10 @@ export class AppController {
     @Res({ passthrough: true }) res: express.Response,
   ) {
     const user = await this.getSessionUser(req, res);
-    const servicesDb = this.servicesService.findAll();
+    const [servicesDb, specialistsDb] = await Promise.all([
+      this.servicesService.findAll(),
+      this.specialistsService.findAll(),
+    ]);
 
     const services =
       servicesDb.length > 0
@@ -134,9 +137,11 @@ export class AppController {
     return {
       menuItems: getMenuItems('/'),
       isAuthenticated: !!user,
+      isAdmin: user?.role === 'ADMIN',
       user,
       services,
       pricing,
+      specialists: specialistsDb,
     };
   }
 
@@ -150,6 +155,7 @@ export class AppController {
     return {
       menuItems: getMenuItems('/about'),
       isAuthenticated: !!user,
+      isAdmin: user?.role === 'ADMIN',
       user,
     };
   }
@@ -161,7 +167,7 @@ export class AppController {
     @Res({ passthrough: true }) res: express.Response,
   ) {
     const user = await this.getSessionUser(req, res);
-    const servicesDb = this.servicesService.findAll();
+    const servicesDb = await this.servicesService.findAll();
     const services =
       servicesDb.length > 0
         ? servicesDb.map((s) => ({
@@ -177,6 +183,7 @@ export class AppController {
     return {
       menuItems: getMenuItems('/services'),
       isAuthenticated: !!user,
+      isAdmin: user?.role === 'ADMIN',
       user,
       services,
     };
@@ -193,6 +200,7 @@ export class AppController {
     return {
       menuItems: getMenuItems('/specialists'),
       isAuthenticated: !!user,
+      isAdmin: user?.role === 'ADMIN',
       user,
       specialists,
     };
@@ -208,6 +216,7 @@ export class AppController {
     return {
       menuItems: getMenuItems('/contacts'),
       isAuthenticated: !!user,
+      isAdmin: user?.role === 'ADMIN',
       user,
     };
   }
@@ -247,6 +256,7 @@ export class AppController {
     return {
       menuItems: getMenuItems('/feedback'),
       isAuthenticated: !!user,
+      isAdmin: user?.role === 'ADMIN',
       user,
       extraScripts,
     };
@@ -262,6 +272,7 @@ export class AppController {
     return {
       menuItems: getMenuItems('/login'),
       isAuthenticated: !!user,
+      isAdmin: user?.role === 'ADMIN',
       user,
     };
   }
@@ -308,6 +319,7 @@ export class AppController {
     return {
       menuItems: getMenuItems('/register'),
       isAuthenticated: !!user,
+      isAdmin: user?.role === 'ADMIN',
       user,
     };
   }
@@ -368,6 +380,134 @@ export class AppController {
     } catch {
     }
     return res.redirect(302, '/');
+  }
+
+  @Get('profile')
+  @Render('profile')
+  async getProfile(
+    @Req() req: express.Request,
+    @Res({ passthrough: true }) res: express.Response,
+  ) {
+    const user = await this.getSessionUser(req, res);
+    if (!user) return res.redirect(302, '/login');
+    return {
+      menuItems: getMenuItems('/profile'),
+      isAuthenticated: true,
+      isAdmin: user.role === 'ADMIN',
+      user,
+    };
+  }
+
+  @Get('admin')
+  @Render('admin')
+  async getAdmin(
+    @Req() req: express.Request,
+    @Res({ passthrough: true }) res: express.Response,
+  ) {
+    const user = await this.getSessionUser(req, res);
+    if (!user) return res.redirect(302, '/login');
+    if (user.role !== 'ADMIN') return res.redirect(302, '/');
+    return {
+      menuItems: getMenuItems('/admin'),
+      isAuthenticated: true,
+      isAdmin: true,
+      user,
+    };
+  }
+
+  @Post('profile/change-email')
+  async changeEmail(
+    @Body('email') email: string,
+    @Req() req: express.Request,
+    @Res() res: express.Response,
+  ) {
+    if (!email || !email.includes('@')) {
+      return res.status(400).json({ message: 'Некорректный email' });
+    }
+
+    let session: Awaited<ReturnType<typeof Session.getSession>>;
+    try {
+      session = await Session.getSession(req as any, res as any, {
+        sessionRequired: true,
+      });
+    } catch {
+      return res.status(401).json({ message: 'Требуется аутентификация' });
+    }
+
+    const stUser = await supertokens.getUser(session.getUserId());
+    const recipeUserId = stUser?.loginMethods?.[0]?.recipeUserId;
+    if (!recipeUserId) {
+      return res
+        .status(400)
+        .json({ message: 'Не удалось определить пользователя' });
+    }
+
+    const result = await EmailPassword.updateEmailOrPassword({
+      recipeUserId,
+      email,
+    });
+
+    if (result.status === 'EMAIL_ALREADY_EXISTS_ERROR') {
+      return res.status(409).json({ message: 'Этот email уже занят' });
+    }
+    if (result.status !== 'OK') {
+      return res.status(400).json({ message: 'Не удалось сменить email' });
+    }
+
+    const dbUser = await this.usersService.findByEmail(
+      stUser.loginMethods[0].email ?? '',
+    );
+    if (dbUser) {
+      await this.usersService.update(dbUser.id, { email });
+    }
+
+    return res.status(200).json({ message: 'Email успешно изменён' });
+  }
+
+  @Post('profile/change-password')
+  async changePassword(
+    @Body('password') password: string,
+    @Req() req: express.Request,
+    @Res() res: express.Response,
+  ) {
+    if (!password || password.length < 8) {
+      return res
+        .status(400)
+        .json({ message: 'Пароль должен содержать минимум 8 символов' });
+    }
+
+    let session: Awaited<ReturnType<typeof Session.getSession>>;
+    try {
+      session = await Session.getSession(req as any, res as any, {
+        sessionRequired: true,
+      });
+    } catch {
+      return res.status(401).json({ message: 'Требуется аутентификация' });
+    }
+
+    const stUser = await supertokens.getUser(session.getUserId());
+    const recipeUserId = stUser?.loginMethods?.[0]?.recipeUserId;
+    if (!recipeUserId) {
+      return res
+        .status(400)
+        .json({ message: 'Не удалось определить пользователя' });
+    }
+
+    const result = await EmailPassword.updateEmailOrPassword({
+      recipeUserId,
+      password,
+    });
+
+    if (result.status === 'PASSWORD_POLICY_VIOLATED_ERROR') {
+      return res.status(400).json({
+        message: `Пароль не соответствует требованиям: ${result.failureReason}`,
+      });
+    }
+    if (result.status !== 'OK') {
+      return res.status(400).json({ message: 'Не удалось сменить пароль' });
+    }
+
+    return res.status(200).json({ message: 'Пароль успешно изменён' });
   }
 
   @Post('appointments/add')

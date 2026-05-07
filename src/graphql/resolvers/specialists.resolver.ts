@@ -23,7 +23,7 @@ export class SpecialistsResolver {
       pagination.page,
       pagination.limit,
     );
-    const { total, data } = this.specialistsService.findPage(page, limit);
+    const { total, data } = await this.specialistsService.findPage(page, limit);
     return { items: data, page, limit, total };
   }
 

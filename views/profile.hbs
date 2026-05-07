@@ -1,0 +1,111 @@
+{{> head title="Мой кабинет - Точка опоры" keywords="личный кабинет, профиль, мои записи" description="Личный кабинет пользователя платформы Точка опоры"}}
+<body>
+{{> header}}
+{{> nav menuItems=menuItems}}
+{{> session_info isAuthenticated=isAuthenticated user=user isAdmin=isAdmin}}
+
+<div id="profile-root" data-user-id="{{user.id}}" class="main-grid">
+  <main class="main-content">
+
+    <section>
+      <h2>Мой профиль</h2>
+      <div id="profile-error" class="error-banner" style="display:none;"></div>
+
+      <div class="consultation-form">
+        <h3>Личные данные</h3>
+        <form id="profile-form">
+          <div class="form-group">
+            <label for="profile-name">Имя</label>
+            <input type="text" id="profile-name" class="form-control" minlength="2" maxlength="50" required>
+          </div>
+          <button type="submit" class="submit-btn">Сохранить имя</button>
+        </form>
+      </div>
+
+      <div class="consultation-form" style="margin-top:1.5rem;">
+        <h3>Смена email</h3>
+        <div id="email-error" class="error-banner" style="display:none;"></div>
+        <form id="email-form">
+          <div class="form-group">
+            <label for="profile-email">Новый email</label>
+            <input type="email" id="profile-email" class="form-control" required>
+          </div>
+          <button type="submit" class="submit-btn">Сменить email</button>
+        </form>
+      </div>
+
+      <div class="consultation-form" style="margin-top:1.5rem;">
+        <h3>Смена пароля</h3>
+        <div id="password-error" class="error-banner" style="display:none;"></div>
+        <form id="password-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="profile-password">Новый пароль *</label>
+              <input type="password" id="profile-password" class="form-control" minlength="8" required placeholder="Минимум 8 символов">
+            </div>
+            <div class="form-group">
+              <label for="profile-password-confirm">Повторите пароль *</label>
+              <input type="password" id="profile-password-confirm" class="form-control" minlength="8" required>
+            </div>
+          </div>
+          <button type="submit" class="submit-btn">Сменить пароль</button>
+        </form>
+      </div>
+    </section>
+
+    <section>
+      <h2>Мои записи на приём</h2>
+      <div id="appointments-list">
+        <p>Загружаем записи...</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Мои отзывы</h2>
+      <div id="reviews-list">
+        <p>Загружаем отзывы...</p>
+      </div>
+    </section>
+
+  </main>
+
+  <aside class="sidebar">
+    <h3>Мой аккаунт</h3>
+    <div class="sidebar-section">
+      <h4>Статус</h4>
+      <p>Роль: <strong>{{user.role}}</strong></p>
+      <p>Email: <strong>{{user.email}}</strong></p>
+    </div>
+    <div class="sidebar-section">
+      <h4>Навигация</h4>
+      <ul>
+        <li><a href="/feedback">Все отзывы</a></li>
+        <li><a href="/specialists">Наши психологи</a></li>
+        <li><a href="/services">Услуги</a></li>
+      </ul>
+    </div>
+  </aside>
+</div>
+
+<div id="toast-container" class="toast-container"></div>
+
+<template id="appointment-row-template">
+  <tr class="table-row">
+    <td class="table-cell appointment-specialist"></td>
+    <td class="table-cell appointment-service"></td>
+    <td class="table-cell appointment-date"></td>
+    <td class="table-cell appointment-status"></td>
+  </tr>
+</template>
+
+<template id="review-row-template">
+  <tr class="table-row">
+    <td class="table-cell review-rating"></td>
+    <td class="table-cell review-comment"></td>
+    <td class="table-cell review-date"></td>
+  </tr>
+</template>
+
+{{> footer}}
+</body>
+</html>

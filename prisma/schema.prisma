@@ -19,6 +19,30 @@ model User {
   @@map("users")
 }
 
+model Specialist {
+  id             String   @id @default(uuid())
+  name           String
+  role           String
+  photo          String?
+  experience     String
+  specialization String
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  @@map("specialists")
+}
+
+model Service {
+  id          String   @id @default(uuid())
+  title       String
+  description String?
+  icon        String?
+  durationMin Int      @map("duration_min")
+  price       Decimal  @db.Decimal(10, 2)
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  @@map("services")
+}
+
 model Appointment {
   id             String            @id @default(uuid())
   userId         String?           @map("user_id")
