@@ -1,0 +1,36 @@
+{{> head title="Услуги - Точка опоры" keywords="услуги психолога, консультации, терапия" description="Все услуги платформы Точка опоры - индивидуальные и групповые сессии, онлайн консультации"}}
+<body>
+{{> header}}
+{{> nav menuItems=menuItems}}
+{{> session_info isAuthenticated=isAuthenticated user=user}}
+
+<div class="main-grid">
+    <main class="main-content">
+        <section>
+            <h2>Наши услуги</h2>
+            <p>Мы предлагаем широкий спектр психологических услуг для решения различных проблем.</p>
+
+            <div class="services-flex">
+                {{#each services}}
+                {{> service_item this}}
+                {{/each}}
+            </div>
+        </section>
+    </main>
+
+    <aside class="sidebar">
+        <h3>Стоимость услуг</h3>
+        <div class="sidebar-section">
+            <h4>Цены</h4>
+            <ul>
+                <li>Индивидуальная консультация: 3 500 ₽</li>
+                <li>Семейная терапия: 5 000 ₽</li>
+                <li>Онлайн консультация: 3 000 ₽</li>
+            </ul>
+        </div>
+    </aside>
+</div>
+
+{{> footer}}
+</body>
+</html>

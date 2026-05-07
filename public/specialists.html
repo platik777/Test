@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="keywords" content="психологи, специалисты, команда">
+    <meta name="description" content="Наша команда профессиональных психологов - квалифицированные специалисты с многолетним опытом">
+    <title>Психологи - Точка опоры</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/layout.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script type="module" src="/js/main.js" defer></script>
+</head>
+<body>
+<header>
+    <div class="header-content">
+        <h1>Точка опоры</h1>
+        <p>Профессиональная платформа для психологической поддержки</p>
+    </div>
+</header>
+
+<nav>
+    <ul>
+        <li><a href="index.html">Главная</a></li>
+        <li><a href="about.html">О нас</a></li>
+        <li><a href="services.html">Услуги</a></li>
+        <li><a href="specialists.html">Психологи</a></li>
+        <li><a href="contacts.html">Контакты</a></li>
+        <li><a href="feedback.html">Отзывы</a></li>
+    </ul>
+</nav>
+
+<div class="main-grid">
+    <main class="main-content">
+        <section>
+            <h2>Наша команда специалистов</h2>
+            <p>Все наши психологи имеют высшее психологическое образование и регулярно проходят повышение квалификации.</p>
+
+            <div id="psychologists-container" class="gallery-grid">
+            </div>
+
+            <div class="api-controls">
+                <button onclick="UserAPI.loadPsychologistsFromAPI()" class="api-btn">
+                    Загрузить с сервера
+                </button>
+                <button onclick="UserAPI.useLocalData()" class="api-btn">
+                    Использовать локальные данные
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <aside class="sidebar">
+        <h3>Квалификация</h3>
+        <div class="sidebar-section">
+            <h4>Требования к специалистам</h4>
+            <ul>
+                <li>Высшее психологическое образование</li>
+                <li>Опыт работы от 3 лет</li>
+                <li>Регулярное повышение квалификации</li>
+                <li>Супервизорская поддержка</li>
+            </ul>
+        </div>
+    </aside>
+</div>
+
+<template id="psychologist-template">
+    <div class="psychologist-card">
+        <img src="" alt="" class="psychologist-photo">
+        <h3 class="psychologist-name"></h3>
+        <p class="psychologist-role"></p>
+        <p class="psychologist-experience"></p>
+        <p class="psychologist-specialization"></p>
+        <div class="psychologist-contacts">
+            <p class="psychologist-email"></p>
+            <p class="psychologist-phone"></p>
+        </div>
+    </div>
+</template>
+
+<template id="loader-template">
+    <div class="loader-container">
+        <div class="loader"></div>
+        <p>Загружаем данные с API...</p>
+    </div>
+</template>
+
+<template id="error-template">
+    <div class="error-container">
+        <div class="error-icon">⚠️</div>
+        <h3>API недоступен</h3>
+        <p class="error-message"></p>
+        <p class="fallback-message">Используем демонстрационные данные</p>
+        <button class="retry-btn">Попробовать снова</button>
+        <button class="fallback-btn">Использовать локальные данные</button>
+    </div>
+</template>
+
+<footer>
+    <div class="footer-content">
+        <section class="footer-section footer-contacts">
+            <h3>Контакты</h3>
+            <p>📞 Телефон: <a href="tel:+74951234567">+7 (495) 123-45-67</a></p>
+            <p>📧 Email: <a href="mailto:info@tochka-opory.ru">info@tochka-opory.ru</a></p>
+        </section>
+    </div>
+
+    <div class="footer-bottom">
+        <p>&copy; 2024 Платформа "Точка опоры". Все права защищены.</p>
+    </div>
+</footer>
+</body>
+</html>

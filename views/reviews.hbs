@@ -1,0 +1,60 @@
+{{> head title="Отзывы (список) - Точка опоры" keywords="отзывы, список отзывов" description="Список всех отзывов из базы данных"}}
+<body>
+{{> header}}
+{{> nav menuItems=menuItems}}
+{{> session_info isAuthenticated=isAuthenticated user=user}}
+
+<div class="main-grid">
+    <main class="main-content">
+        <section>
+            <h2>Список отзывов</h2>
+            <p>Эта страница показывает отзывы, загруженные с сервера через ReviewsController и ReviewsService.</p>
+
+            <p>
+                <a href="/reviews/add" class="submit-btn">Добавить новый отзыв</a>
+            </p>
+
+            {{#if reviews.length}}
+                <table class="pricing-table">
+                    <thead class="table-header">
+                    <tr class="table-header-row">
+                        <th class="table-header-cell">Имя</th>
+                        <th class="table-header-cell">Email</th>
+                        <th class="table-header-cell">Оценка</th>
+                        <th class="table-header-cell">Комментарий</th>
+                        <th class="table-header-cell">Действия</th>
+                    </tr>
+                    </thead>
+                    <tbody class="table-body">
+                    {{#each reviews}}
+                        <tr class="table-row">
+                            <td class="table-cell">{{user.name}}</td>
+                            <td class="table-cell">{{user.email}}</td>
+                            <td class="table-cell">{{rating}}</td>
+                            <td class="table-cell">{{text}}</td>
+                            <td class="table-cell">
+                                <a href="/reviews/{{id}}/edit">Изменить</a>
+                                <form action="/reviews/{{id}}/delete" method="post" style="display:inline;">
+                                    <button type="submit">Удалить</button>
+                                </form>
+                            </td>
+                        </tr>
+                    {{/each}}
+                    </tbody>
+                </table>
+            {{else}}
+                <p>Пока нет отзывов.</p>
+            {{/if}}
+        </section>
+    </main>
+
+    <aside class="sidebar">
+        <h3>Описание</h3>
+        <p>Страница реализована как серверный CRUD: данные приходят из ReviewsService, шаблон рендерится через ReviewsController.</p>
+    </aside>
+</div>
+
+{{> footer}}
+</body>
+</html>
+

@@ -1,0 +1,54 @@
+{{> head title="Регистрация - Точка опоры" keywords="регистрация, аккаунт" description="Страница регистрации пользователя на платформе Точка опоры"}}
+<body>
+{{> header}}
+{{> nav menuItems=menuItems}}
+{{> session_info isAuthenticated=isAuthenticated user=user}}
+
+<div class="main-grid">
+    <main class="main-content">
+        <section>
+            <h2>Регистрация</h2>
+            <p>Создайте аккаунт, чтобы записываться на консультации и оставлять отзывы.</p>
+
+            <div class="consultation-form">
+                <h3>Форма регистрации</h3>
+                <form action="/register" method="post">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Имя *</label>
+                            <input type="text" id="name" name="name" class="form-control" required minlength="2" maxlength="50">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Электронная почта *</label>
+                            <input type="email" id="email" name="email" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="password">Пароль *</label>
+                            <input type="password" id="password" name="password" class="form-control" required minlength="6">
+                        </div>
+                        <div class="form-group">
+                            <label for="passwordConfirm">Повторите пароль *</label>
+                            <input type="password" id="passwordConfirm" name="passwordConfirm" class="form-control" required minlength="6">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Зарегистрироваться</button>
+                    <p class="form-note">* Поля, отмеченные звездочкой, обязательны для заполнения</p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <aside class="sidebar">
+        <h3>Уже есть аккаунт?</h3>
+        <p>Просто нажмите кнопку «Войти» в блоке сессии вверху страницы.</p>
+    </aside>
+</div>
+
+{{> footer}}
+</body>
+</html>
+

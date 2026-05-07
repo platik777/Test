@@ -1,0 +1,102 @@
+{{> head title="Обратная связь - Точка опоры" keywords="обратная связь, отзывы, мнение" description="Страница для оставления отзывов о работе платформы Точка опоры" extraScripts=extraScripts}}
+<body>
+{{> header}}
+{{> nav menuItems=menuItems}}
+{{> session_info isAuthenticated=isAuthenticated user=user}}
+
+<div class="main-grid">
+    <main class="main-content">
+        <section>
+            <h2>Обратная связь</h2>
+            <p>Поделитесь вашим мнение о нашей работе. Ваши отзывы помогают нам становиться лучше!</p>
+
+            <div class="consultation-form">
+                <h3>Добавить отзыв</h3>
+                <form id="feedbackForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="userName">Ваше имя *</label>
+                            <input type="text" id="userName" name="userName" class="form-control" placeholder="Иванова Мария" required minlength="2" maxlength="50">
+                        </div>
+                        <div class="form-group">
+                            <label for="userEmail">Электронная почта *</label>
+                            <input type="email" id="userEmail" name="userEmail" class="form-control" placeholder="example@mail.ru" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="rating">Оценка *</label>
+                        <select id="rating" name="rating" class="form-control form-select" required>
+                            <option value="">Выберите оценку</option>
+                            <option value="5">⭐️⭐️⭐️⭐️⭐️ (5/5)</option>
+                            <option value="4">⭐️⭐️⭐️⭐️ (4/5)</option>
+                            <option value="3">⭐️⭐️⭐️ (3/5)</option>
+                            <option value="2">⭐️⭐️ (2/5)</option>
+                            <option value="1">⭐️ (1/5)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="comment">Ваш отзыв *</label>
+                        <textarea id="comment" name="comment" class="form-control" placeholder="Поделитесь вашими впечатлениями о нашей работе..." rows="5" required minlength="10" maxlength="1000"></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Добавить отзыв</button>
+                    <p class="form-note">* Поля, отмеченные звездочкой, обязательны для заполнения</p>
+                </form>
+            </div>
+        </section>
+
+        <section>
+            <h2>📊 Статистика оценок</h2>
+            <p>Распределение оценок от наших клиентов:</p>
+
+            <div id="ratings-chart-container" class="chart-container">
+            </div>
+        </section>
+
+        <section>
+            <h2>Отзывы наших клиентов</h2>
+            <div id="feedbackList" class="feedback-list">
+            </div>
+        </section>
+    </main>
+
+    <aside class="sidebar">
+        <h3>Правила отзывов</h3>
+        <div class="sidebar-section">
+            <h4>Наши принципы</h4>
+            <ul>
+                <li>Отзывы проходят модерацию</li>
+                <li>Сохраняем конфиденциальность</li>
+                <li>Уважаем мнение каждого</li>
+                <li>Отвечаем на все отзывы</li>
+            </ul>
+        </div>
+    </aside>
+</div>
+
+<div id="toast-container" class="toast-container"></div>
+
+<template id="feedbackTemplate">
+    <div class="feedback-item" data-id="">
+        <div class="feedback-header">
+            <div class="feedback-user">
+                <span class="feedback-name"></span>
+                <span class="feedback-email"></span>
+            </div>
+            <div class="feedback-rating"></div>
+        </div>
+        <div class="feedback-comment"></div>
+        <div class="feedback-date"></div>
+        <img class="feedback-image" alt="Изображение к отзыву" hidden />
+        <div class="feedback-actions">
+            <button class="edit-btn">Редактировать</button>
+            <button class="delete-btn">Удалить</button>
+        </div>
+    </div>
+</template>
+
+{{> footer}}
+</body>
+</html>

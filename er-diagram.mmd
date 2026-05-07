@@ -1,0 +1,54 @@
+erDiagram
+    USER ||--o{ APPOINTMENT : creates
+    USER ||--o{ REVIEW : writes
+    SPECIALIST ||--o{ APPOINTMENT : receives
+    SPECIALIST ||--o{ REVIEW : has
+    SERVICE ||--o{ APPOINTMENT : "booked for"
+    
+    USER {
+        uuid id PK
+        string email UK
+        string name
+        string password_hash
+        enum role
+        datetime created_at
+    }
+    
+    SPECIALIST {
+        uuid id PK
+        string name
+        string role
+        string photo
+        string experience
+        string specialization
+        datetime created_at
+    }
+    
+    SERVICE {
+        uuid id PK
+        string title
+        string description
+        string icon
+        int duration_min
+        decimal price
+        datetime created_at
+    }
+    
+    APPOINTMENT {
+        uuid id PK
+        uuid user_id FK
+        uuid specialist_id FK
+        uuid service_id FK
+        datetime scheduled_at
+        enum status
+        datetime created_at
+    }
+    
+    REVIEW {
+        uuid id PK
+        uuid user_id FK
+        uuid specialist_id FK
+        int rating
+        string text
+        datetime created_at
+    }

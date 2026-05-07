@@ -1,0 +1,71 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id           String        @id @default(uuid())
+  email        String        @unique
+  name         String
+  passwordHash String        @map("password_hash")
+  role         UserRole      @default(CLIENT)
+  createdAt    DateTime      @default(now()) @map("created_at")
+  appointments Appointment[]
+  reviews      Review[]
+
+  @@map("users")
+}
+
+model Appointment {
+  id             String            @id @default(uuid())
+  userId         String?           @map("user_id")
+  scheduledAt    DateTime          @map("scheduled_at")
+  status         AppointmentStatus @default(PENDING)
+  createdAt      DateTime          @default(now()) @map("created_at")
+  clientName     String            @map("client_name")
+  clientEmail    String?           @map("client_email")
+  clientPhone    String            @map("client_phone")
+  specialistName String            @map("specialist_name")
+  serviceType    String            @map("service_type")
+  problemText    String            @map("problem_text")
+  user           User?             @relation(fields: [userId], references: [id])
+
+  @@map("appointments")
+}
+
+model Review {
+  id        String   @id @default(uuid())
+  userId    String   @map("user_id")
+  rating    Int
+  text      String?
+  imageUrl  String?  @map("image_url")
+  createdAt DateTime @default(now()) @map("created_at")
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("reviews")
+}
+
+model ContactRequest {
+  id        String   @id @default(uuid())
+  name      String
+  email     String
+  message   String
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("contact_requests")
+}
+
+enum UserRole {
+  CLIENT
+  ADMIN
+}
+
+enum AppointmentStatus {
+  PENDING
+  CONFIRMED
+  COMPLETED
+  CANCELLED
+}

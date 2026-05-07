@@ -1,0 +1,153 @@
+{{> head title="Точка опоры - платформа для психологов" keywords="психологическая помощь, психологи Москва, онлайн консультация психолога, терапия, ментальное здоровье" description="Платформа Точка опоры - профессиональная психологическая помощь от квалифицированных специалистов. Индивидуальные и групповые сессии, онлайн консультации."}}
+<body>
+{{> header}}
+{{> nav menuItems=menuItems}}
+{{> session_info isAuthenticated=isAuthenticated user=user}}
+
+<div class="main-grid">
+    <main class="main-content">
+        <section id="about-section">
+            <h2>Добро пожаловать в "Точку опоры"</h2>
+            <p>Наша платформа объединяет квалифицированных психологов и людей, нуждающихся в психологической поддержке. Мы создаем безопасную и комфортную среду для работы с ментальным здоровьем.</p>
+            <blockquote>
+                <p>"Психическое здоровье - это не пункт назначения, а процесс. Это то, как вы едете, а не то, куда вы приедете."</p>
+                <cite>— Ноам Шпансер, современный психолог</cite>
+            </blockquote>
+        </section>
+
+        <section class="services-section" id="services-section">
+            <h2>Наши услуги</h2>
+            <div class="services-flex">
+                {{#each services}}
+                {{> service_item this}}
+                {{/each}}
+            </div>
+        </section>
+
+        <section class="ad-banner">
+            <h3>Первая консультация со скидкой 20%!</h3>
+            <p>Запишитесь на первую сессию и получите профессиональную помощь по специальной цене</p>
+            <button class="cta-button">Записаться сейчас</button>
+        </section>
+
+        <section class="pricing-section">
+            <h2>Стоимость услуг</h2>
+            <div class="table-container">
+                <table class="pricing-table">
+                    <thead class="table-header">
+                    <tr class="table-header-row">
+                        <th class="table-header-cell">Услуга</th>
+                        <th class="table-header-cell">Длительность</th>
+                        <th class="table-header-cell">Стоимость</th>
+                    </tr>
+                    </thead>
+                    <tbody class="table-body">
+                    {{#each pricing}}
+                    <tr class="table-row">
+                        <td class="table-cell"><span class="service-icon-small">{{icon}}</span> {{name}}</td>
+                        <td class="table-cell">{{duration}}<span class="duration"> минут</span></td>
+                        <td class="table-cell">{{price}}</td>
+                    </tr>
+                    {{/each}}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="contacts-section">
+            <h2>Запись на консультацию</h2>
+            <p>Цены на услуги: <del>4000 руб.</del> <ins>3500 руб.</ins> за первую сессию!</p>
+
+            <div class="consultation-form">
+                <h3>Заполните форму для записи</h3>
+                <form action="/appointments/add" method="post">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="clientName">Ваше полное имя *</label>
+                            <input type="text" id="clientName" name="clientName" class="form-control" placeholder="Иванова Мария Сергеевна" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Контактный телефон *</label>
+                            <input type="tel" id="phone" name="phone" class="form-control" placeholder="+7 (XXX) XXX-XX-XX" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Электронная почта</label>
+                            <input type="email" id="email" name="email" class="form-control" placeholder="example@mail.ru">
+                        </div>
+                        <div class="form-group">
+                            <label for="specialist">Предпочтительный специалист</label>
+                            <select id="specialist" name="specialist" class="form-control form-select">
+                                <option value="">Любой доступный специалист</option>
+                                <option value="maletskaya">Малецкая Мария</option>
+                                <option value="tinyakova">Тинякова Мирослава</option>
+                                <option value="andreev">Андреев Николай</option>
+                                <option value="zubok">Зубок Дмитрий</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="serviceType">Тип консультации</label>
+                        <select id="serviceType" name="serviceType" class="form-control form-select">
+                            <option value="individual">Индивидуальная консультация</option>
+                            <option value="family">Семейная терапия</option>
+                            <option value="group">Групповая сессия</option>
+                            <option value="online">Онлайн консультация</option>
+                            <option value="emergency">Экстренная помощь</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="problem">Опишите вашу ситуацию *</label>
+                        <textarea id="problem" name="problem" class="form-control" placeholder="Кратко опишите, с какой проблемой вы хотели бы поработать..." rows="4" required></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Записаться на консультацию</button>
+                    <p class="form-note">* Поля, отмеченные звездочкой, обязательны для заполнения</p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <aside class="sidebar">
+        <h3>Полезная информация</h3>
+        <div class="sidebar-section">
+            <h4>Статистика работы платформы</h4>
+            <ul>
+                <li>Более 50 квалифицированных психологов</li>
+                <li>Свыше 1000 довольных клиентов</li>
+                <li>95% положительных отзывов</li>
+                <li>Работаем с 2020 года</li>
+            </ul>
+        </div>
+        <div class="sidebar-section">
+            <h4>Последние статьи</h4>
+            <ul>
+                <li>Как справиться с тревогой</li>
+                <li>10 признаков эмоционального выгорания</li>
+                <li>Техники mindfulness для начинающих</li>
+            </ul>
+        </div>
+        <div class="sidebar-section">
+            <h4>Пример HTML-кода</h4>
+            <pre><code>&lt;form action="/submit" method="post"&gt;
+    &lt;div class="form-group"&gt;
+        &lt;label for="email"&gt;Email:&lt;/label&gt;
+        &lt;input type="email" id="email" name="email" required&gt;
+    &lt;/div&gt;
+    &lt;button type="submit"&gt;Отправить&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+        </div>
+        <div class="sidebar-section">
+            <h4>Совет от психолога</h4>
+            <p>Регулярная практика дыхательных упражнений помогает снизить уровень стресса и улучшить концентрацию.</p>
+        </div>
+    </aside>
+</div>
+
+{{> footer}}
+</body>
+</html>

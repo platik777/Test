@@ -1,0 +1,7 @@
+<nav>
+    <ul>
+        {{#each menuItems}}
+        <li><a href="{{path}}" {{#if isActive}}class="active"{{/if}}>{{label}}</a></li>
+        {{/each}}
+    </ul>
+</nav>

@@ -1,0 +1,36 @@
+{{> head title="Вход - Точка опоры" keywords="вход, авторизация" description="Вход в аккаунт пользователя"}}
+<body>
+{{> header}}
+{{> nav menuItems=menuItems}}
+{{> session_info isAuthenticated=isAuthenticated user=user}}
+
+<div class="main-grid">
+    <main class="main-content">
+        <section>
+            <h2>Вход в аккаунт</h2>
+            <div class="consultation-form">
+                <form action="/login" method="post">
+                    <div class="form-group">
+                        <label for="email">Электронная почта *</label>
+                        <input type="email" id="email" name="email" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Пароль *</label>
+                        <input type="password" id="password" name="password" class="form-control" required minlength="6">
+                    </div>
+                    <button type="submit" class="submit-btn">Войти</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <aside class="sidebar">
+        <h3>Нет аккаунта?</h3>
+        <p><a href="/register">Зарегистрируйтесь</a>, чтобы пользоваться сервисом.</p>
+    </aside>
+</div>
+
+{{> footer}}
+</body>
+</html>
+

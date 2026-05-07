@@ -1,0 +1,518 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+"""Запись на приём к специалисту"""
+type Appointment {
+  """Email клиента"""
+  clientEmail: String
+
+  """Имя клиента"""
+  clientName: String!
+
+  """Телефон клиента"""
+  clientPhone: String!
+
+  """Дата создания записи"""
+  createdAt: DateTime!
+
+  """Уникальный идентификатор записи"""
+  id: ID!
+
+  """Описание проблемы или запроса"""
+  problemText: String!
+
+  """Запланированная дата и время приёма"""
+  scheduledAt: DateTime!
+
+  """Тип или название услуги"""
+  serviceType: String!
+
+  """Имя специалиста"""
+  specialistName: String!
+
+  """Текущий статус записи"""
+  status: AppointmentStatus!
+
+  """Пользователь-владелец записи"""
+  user: User
+
+  """Идентификатор связанного пользователя, если есть"""
+  userId: ID
+}
+
+"""Статус записи на приём"""
+enum AppointmentStatus {
+  CANCELLED
+  COMPLETED
+  CONFIRMED
+  PENDING
+}
+
+"""Страница списка записей на приём"""
+type AppointmentsPage {
+  """Записи на текущей странице"""
+  items: [Appointment!]!
+
+  """Размер страницы"""
+  limit: Int!
+
+  """Номер страницы"""
+  page: Int!
+
+  """Общее число записей"""
+  total: Int!
+}
+
+"""Данные для создания записи на приём"""
+input CreateAppointmentInput {
+  """Email клиента"""
+  clientEmail: String
+
+  """Имя клиента"""
+  clientName: String!
+
+  """Телефон клиента"""
+  clientPhone: String!
+
+  """Описание проблемы или запроса"""
+  problemText: String!
+
+  """Запланированные дата и время в формате ISO 8601"""
+  scheduledAt: String!
+
+  """Тип или название услуги"""
+  serviceType: String!
+
+  """Имя специалиста"""
+  specialistName: String!
+
+  """Идентификатор пользователя, если запись привязана к аккаунту"""
+  userId: ID
+}
+
+"""Данные для создания отзыва"""
+input CreateReviewInput {
+  """Текст отзыва"""
+  comment: String!
+
+  """Оценка от 1 до 5"""
+  rating: Int!
+
+  """Email автора"""
+  userEmail: String!
+
+  """Имя автора"""
+  userName: String!
+}
+
+"""Данные для создания услуги"""
+input CreateServiceInput {
+  """Описание"""
+  description: String
+
+  """Длительность в минутах"""
+  durationMin: Int!
+
+  """Иконка для витрины"""
+  icon: String
+
+  """Цена"""
+  price: Float!
+
+  """Название услуги"""
+  title: String!
+}
+
+"""Данные для создания карточки специалиста"""
+input CreateSpecialistInput {
+  """Опыт работы"""
+  experience: String!
+
+  """Имя специалиста"""
+  name: String!
+
+  """Путь к фото"""
+  photo: String
+
+  """Роль или должность"""
+  role: String!
+
+  """Специализация"""
+  specialization: String!
+}
+
+"""Данные для регистрации пользователя"""
+input CreateUserInput {
+  """Адрес электронной почты"""
+  email: String!
+
+  """Отображаемое имя"""
+  name: String!
+
+  """Пароль"""
+  password: String!
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+type Mutation {
+  """Отменить запись"""
+  cancelAppointment(id: ID!): Appointment!
+
+  """Отметить приём как завершённый"""
+  completeAppointment(id: ID!): Appointment!
+
+  """Подтвердить запись (статус CONFIRMED)"""
+  confirmAppointment(id: ID!): Appointment!
+
+  """Создать запись на приём"""
+  createAppointment(input: CreateAppointmentInput!): Appointment!
+
+  """Создать отзыв"""
+  createReview(input: CreateReviewInput!): Review!
+
+  """Создать услугу"""
+  createService(input: CreateServiceInput!): Service!
+
+  """Добавить специалиста"""
+  createSpecialist(input: CreateSpecialistInput!): Specialist!
+
+  """Регистрация нового пользователя (клиент)"""
+  registerUser(input: CreateUserInput!): User!
+
+  """Удалить запись"""
+  removeAppointment(id: ID!): Appointment!
+
+  """Удалить отзыв (только ADMIN)"""
+  removeReview(id: ID!): Review!
+
+  """Удалить услугу"""
+  removeService(id: ID!): Service!
+
+  """Удалить специалиста"""
+  removeSpecialist(id: ID!): Specialist!
+
+  """Удалить пользователя"""
+  removeUser(id: ID!): User!
+
+  """Обновить поля записи (без смены статуса)"""
+  updateAppointment(id: ID!, input: UpdateAppointmentInput!): Appointment!
+
+  """Изменить отзыв (владелец или ADMIN)"""
+  updateReview(id: ID!, input: UpdateReviewInput!): Review!
+
+  """Обновить услугу"""
+  updateService(id: ID!, input: UpdateServiceInput!): Service!
+
+  """Обновить данные специалиста"""
+  updateSpecialist(id: ID!, input: UpdateSpecialistInput!): Specialist!
+
+  """Обновить данные пользователя"""
+  updateUser(id: ID!, input: UpdateUserInput!): User!
+}
+
+type Query {
+  """Получить запись на приём по id"""
+  appointment(id: ID!): Appointment!
+
+  """Список записей с пагинацией"""
+  appointments(
+    """Размер страницы (1–100)"""
+    limit: Int = 10
+
+    """Номер страницы (начиная с 1)"""
+    page: Int = 1
+  ): AppointmentsPage!
+
+  """Получить отзыв по id"""
+  review(id: ID!): Review!
+
+  """Список отзывов с пагинацией"""
+  reviews(
+    """Размер страницы (1–100)"""
+    limit: Int = 10
+
+    """Номер страницы (начиная с 1)"""
+    page: Int = 1
+  ): ReviewsPage!
+
+  """Получить услугу по id"""
+  service(id: ID!): Service!
+
+  """Список услуг с пагинацией"""
+  services(
+    """Размер страницы (1–100)"""
+    limit: Int = 10
+
+    """Номер страницы (начиная с 1)"""
+    page: Int = 1
+  ): ServicesPage!
+
+  """Получить специалиста по id"""
+  specialist(id: ID!): Specialist!
+
+  """Список специалистов с пагинацией"""
+  specialists(
+    """Размер страницы (1–100)"""
+    limit: Int = 10
+
+    """Номер страницы (начиная с 1)"""
+    page: Int = 1
+  ): SpecialistsPage!
+
+  """Получить пользователя по идентификатору"""
+  user(
+    """UUID пользователя"""
+    id: ID!
+  ): User!
+
+  """Список пользователей с пагинацией"""
+  users(
+    """Размер страницы (1–100)"""
+    limit: Int = 10
+
+    """Номер страницы (начиная с 1)"""
+    page: Int = 1
+  ): UsersPage!
+}
+
+"""Отзыв о работе специалиста"""
+type Review {
+  """Дата создания отзыва"""
+  createdAt: DateTime!
+
+  """Уникальный идентификатор отзыва"""
+  id: ID!
+
+  """Оценка от 1 до 5"""
+  rating: Int!
+
+  """Текст отзыва"""
+  text: String
+
+  """Автор отзыва"""
+  user: User!
+
+  """Идентификатор автора отзыва"""
+  userId: ID!
+}
+
+"""Страница списка отзывов"""
+type ReviewsPage {
+  """Отзывы на текущей странице"""
+  items: [Review!]!
+
+  """Размер страницы"""
+  limit: Int!
+
+  """Номер страницы"""
+  page: Int!
+
+  """Общее число отзывов"""
+  total: Int!
+}
+
+"""Услуга центра"""
+type Service {
+  """Краткое описание"""
+  description: String
+
+  """Длительность в минутах"""
+  durationMin: Int!
+
+  """Эмодзи или иконка для витрины"""
+  icon: String
+
+  """Уникальный идентификатор"""
+  id: ID!
+
+  """Стоимость в условных единицах"""
+  price: Float!
+
+  """Название услуги"""
+  title: String!
+}
+
+"""Страница списка услуг"""
+type ServicesPage {
+  """Услуги на текущей странице"""
+  items: [Service!]!
+
+  """Размер страницы"""
+  limit: Int!
+
+  """Номер страницы"""
+  page: Int!
+
+  """Общее число услуг"""
+  total: Int!
+}
+
+"""Специалист консультационного центра"""
+type Specialist {
+  """Опыт работы (текст для отображения)"""
+  experience: String!
+
+  """Уникальный идентификатор"""
+  id: ID!
+
+  """ФИО или имя специалиста"""
+  name: String!
+
+  """Путь или URL фотографии"""
+  photo: String
+
+  """Должность или роль (например, психолог)"""
+  role: String!
+
+  """Специализация"""
+  specialization: String!
+}
+
+"""Страница списка специалистов"""
+type SpecialistsPage {
+  """Специалисты на текущей странице"""
+  items: [Specialist!]!
+
+  """Размер страницы"""
+  limit: Int!
+
+  """Номер страницы"""
+  page: Int!
+
+  """Общее число специалистов"""
+  total: Int!
+}
+
+"""Поля записи на приём для изменения"""
+input UpdateAppointmentInput {
+  """Email клиента"""
+  clientEmail: String
+
+  """Имя клиента"""
+  clientName: String
+
+  """Телефон клиента"""
+  clientPhone: String
+
+  """Описание проблемы"""
+  problemText: String
+
+  """Новая дата и время приёма (ISO 8601)"""
+  scheduledAt: String
+
+  """Тип или название услуги"""
+  serviceType: String
+
+  """Имя специалиста"""
+  specialistName: String
+
+  """Идентификатор пользователя"""
+  userId: ID
+}
+
+"""Поля отзыва для изменения"""
+input UpdateReviewInput {
+  """Новый текст отзыва"""
+  comment: String
+
+  """Новая оценка 1–5"""
+  rating: Int
+}
+
+"""Поля услуги для изменения"""
+input UpdateServiceInput {
+  """Описание"""
+  description: String
+
+  """Длительность в минутах"""
+  durationMin: Int
+
+  """Иконка"""
+  icon: String
+
+  """Цена"""
+  price: Float
+
+  """Название"""
+  title: String
+}
+
+"""Поля специалиста для изменения"""
+input UpdateSpecialistInput {
+  """Опыт"""
+  experience: String
+
+  """Имя"""
+  name: String
+
+  """Путь к фото"""
+  photo: String
+
+  """Роль или должность"""
+  role: String
+
+  """Специализация"""
+  specialization: String
+}
+
+"""Поля пользователя для изменения"""
+input UpdateUserInput {
+  """Новый email"""
+  email: String
+
+  """Новое отображаемое имя"""
+  name: String
+
+  """Новый пароль"""
+  password: String
+}
+
+"""Пользователь системы (клиент или администратор)"""
+type User {
+  """Записи на приём, оформленные пользователем (с пагинацией)"""
+  appointments(limit: Int = 10, page: Int = 1): AppointmentsPage!
+
+  """Дата и время регистрации"""
+  createdAt: DateTime!
+
+  """Адрес электронной почты"""
+  email: String!
+
+  """Уникальный идентификатор пользователя"""
+  id: ID!
+
+  """Отображаемое имя"""
+  name: String!
+
+  """Отзывы, оставленные пользователем (с пагинацией)"""
+  reviews(limit: Int = 10, page: Int = 1): ReviewsPage!
+
+  """Роль в системе"""
+  role: UserRole!
+}
+
+"""Роль пользователя: клиент или администратор"""
+enum UserRole {
+  ADMIN
+  CLIENT
+}
+
+"""Страница списка пользователей"""
+type UsersPage {
+  """Пользователи на текущей странице"""
+  items: [User!]!
+
+  """Размер страницы"""
+  limit: Int!
+
+  """Номер страницы"""
+  page: Int!
+
+  """Общее число пользователей"""
+  total: Int!
+}

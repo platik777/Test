@@ -1,0 +1,75 @@
+{{> head title="Психологи - Точка опоры" keywords="психологи, специалисты, команда" description="Наша команда профессиональных психологов - квалифицированные специалисты с многолетним опытом"}}
+<body>
+{{> header}}
+{{> nav menuItems=menuItems}}
+{{> session_info isAuthenticated=isAuthenticated user=user}}
+
+<div class="main-grid">
+    <main class="main-content">
+        <section>
+            <h2>Наша команда специалистов</h2>
+            <p>Все наши психологи имеют высшее психологическое образование и регулярно проходят повышение квалификации.</p>
+
+            <div id="psychologists-container" class="gallery-grid">
+            </div>
+
+            <div class="api-controls">
+                <button onclick="UserAPI.loadPsychologistsFromAPI()" class="api-btn">
+                    Загрузить с сервера
+                </button>
+                <button onclick="UserAPI.useLocalData()" class="api-btn">
+                    Использовать локальные данные
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <aside class="sidebar">
+        <h3>Квалификация</h3>
+        <div class="sidebar-section">
+            <h4>Требования к специалистам</h4>
+            <ul>
+                <li>Высшее психологическое образование</li>
+                <li>Опыт работы от 3 лет</li>
+                <li>Регулярное повышение квалификации</li>
+                <li>Супервизорская поддержка</li>
+            </ul>
+        </div>
+    </aside>
+</div>
+
+<template id="psychologist-template">
+    <div class="psychologist-card">
+        <img src="" alt="" class="psychologist-photo">
+        <h3 class="psychologist-name"></h3>
+        <p class="psychologist-role"></p>
+        <p class="psychologist-experience"></p>
+        <p class="psychologist-specialization"></p>
+        <div class="psychologist-contacts">
+            <p class="psychologist-email"></p>
+            <p class="psychologist-phone"></p>
+        </div>
+    </div>
+</template>
+
+<template id="loader-template">
+    <div class="loader-container">
+        <div class="loader"></div>
+        <p>Загружаем данные с API...</p>
+    </div>
+</template>
+
+<template id="error-template">
+    <div class="error-container">
+        <div class="error-icon">⚠️</div>
+        <h3>API недоступен</h3>
+        <p class="error-message"></p>
+        <p class="fallback-message">Используем демонстрационные данные</p>
+        <button class="retry-btn">Попробовать снова</button>
+        <button class="fallback-btn">Использовать локальные данные</button>
+    </div>
+</template>
+
+{{> footer}}
+</body>
+</html>
